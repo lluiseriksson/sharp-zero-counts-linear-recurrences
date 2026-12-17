@@ -1,0 +1,200 @@
+{
+  "4": [
+    {
+      "repeated": 0,
+      "simple": 246,
+      "spectrum": []
+    },
+    {
+      "repeated": 2,
+      "simple": 18,
+      "spectrum": [
+        2
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        2,
+        3
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 4,
+      "spectrum": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        2,
+        3,
+        12
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 6,
+      "spectrum": [
+        2,
+        4
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        2,
+        8
+      ]
+    },
+    {
+      "repeated": 2,
+      "simple": 10,
+      "spectrum": [
+        3
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        3,
+        4
+      ]
+    },
+    {
+      "repeated": 2,
+      "simple": 0,
+      "spectrum": [
+        4
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        5
+      ]
+    }
+  ],
+  "5": [
+    {
+      "repeated": 10,
+      "simple": 1294,
+      "spectrum": []
+    },
+    {
+      "repeated": 6,
+      "simple": 74,
+      "spectrum": [
+        2
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 8,
+      "spectrum": [
+        2,
+        3
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        2,
+        3,
+        4,
+        12
+      ]
+    },
+    {
+      "repeated": 2,
+      "simple": 4,
+      "spectrum": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        2,
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "repeated": 4,
+      "simple": 12,
+      "spectrum": [
+        2,
+        4
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 4,
+      "spectrum": [
+        2,
+        8
+      ]
+    },
+    {
+      "repeated": 4,
+      "simple": 56,
+      "spectrum": [
+        3
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 4,
+      "spectrum": [
+        4
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 8,
+      "spectrum": [
+        5
+      ]
+    },
+    {
+      "repeated": 0,
+      "simple": 2,
+      "spectrum": [
+        8
+      ]
+    }
+  ]
+}

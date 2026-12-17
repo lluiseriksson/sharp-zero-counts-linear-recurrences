@@ -1,0 +1,31 @@
+import Recurrences
+import Families
+#print axioms Quartic.shift
+#print axioms Quartic.stride
+#print axioms Quartic.period
+#print axioms Quartic.scaledLaw
+#print axioms Quartic.taylor
+#print axioms Quartic.lift139
+#print axioms Quartic.noReturn
+#print axioms Quartic.recurrence
+#print axioms Quartic.table
+#print axioms Quartic.exactZeros
+#print axioms Families.salemLaw
+#print axioms Families.salemStart
+#print axioms Families.salemTail
+#print axioms Families.salemZeros
+#print axioms Families.pisotLaw
+#print axioms Families.pisotStart
+#print axioms Families.pisotRelation
+#print axioms Families.normStep
+#print axioms Families.gaussNorm
+#print axioms Families.square
+#print axioms Families.chebyshev
+#print axioms Families.harmonicBound
+#print axioms Families.fourthSign
+#print axioms Seven.ceiling
+#print axioms Seven.attained
+#print axioms Families.pisotGrowth
+#print axioms Families.pisotTail
+#print axioms Families.pisotZeros
+#print axioms Families.harmonicIff

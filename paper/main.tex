@@ -1,0 +1,598 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,62,86}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Linear recurrences and local interpolation}
+\fancyhead[R]{\small Lluis Eriksson}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\spec}{\mathcal D}
+\newcommand{\topic}[1]{\section*{\color{ink}#1}}
+\newcommand{\sub}[1]{\par\medskip{\large\color{ink}\bfseries #1}\par}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\page}{\clearpage}
+\newcommand{\theo}[2]{\sub{Theorem #1. #2}}
+\author{Lluis Eriksson}
+\pdftrailerid{}
+\pdfinfo{/Author (Lluis Eriksson) /Title (Sharp zero counts for reciprocal and Pisot recurrences, and positivity at a radius collision)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp zero counts for reciprocal and Pisot\\[4pt]
+recurrences, and positivity at a radius collision}\par
+\vspace{4pt}
+{\large Lluis Eriksson}
+\end{center}
+\begin{abstract}
+We give a reciprocal quartic and an irreducible Pisot quintic, each varying in an infinite family, for which the maximum number of zero indices over all nonzero rational initial vectors is exactly five. In the quintic proof a degree seven reduction has at most five roots in the residue field counted with multiplicity. For the extremizers we obtain the valuation at every index. A related construction in dimension $p-1$ attains $p$ zeros. We also give exact first sign failures on three families, classify simultaneous orders of torsion quotients in degrees four and five, and certify six, eleven and fourteen zeros in three fixed examples. The eleven include two indices recovered by running a classical construction backwards.
+\end{abstract}
+
+\topic{1. Statements and conventions}
+Write $E u_n=u_{n+1}$ and $F(X)=X^d+\sum_{i<d} f_i X^i$, with $f_0\ne0$. Use integral coefficients unless otherwise specified.
+The data $(F;s_0,\ldots,s_{d-1})$ mean $F(E)u=0$ and $u_i=s_i$ for $0\le i<d$. Throughout,
+\[
+ M(F)=\max_{0\ne s\in\Q^d}\#\{n\ge0:u_n=0\}
+\]
+when finite. The order of an individual sequence is the degree of its least monic annihilator. A polynomial is nondegenerate if no two distinct nonzero roots have a root of unity as quotient. Zeros of sequences are counted by index. Multiplicities of polynomial roots enter only in bounding that count.
+
+\begin{center}
+\small \begin{tabular}{@{}cll@{}}
+\toprule
+Result & Domain & Conclusion\\
+\midrule
+1 & One residue cluster, arbitrary $d$ & $d-1$ or a sharp $p$ in specified families\\
+2 & Salem quartics and Pisot quintics & $M=5$, valuation and search bound\\
+3 & Two parameters, orders four and five & Exact thresholds and first failures\\
+4 & All rational polynomials of degrees four and five & 24 and 30 quotient spectra\\
+5 & A shifted classical family & Even order gain and three exact sets\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last result gives lower bounds on unrestricted maxima. It places no upper bound on those maxima in orders four and five. Positivity means nonnegativity at every index, ultimate positivity means nonnegativity from some index onward. The real root in an order five spectral model is essential for a positive phase. A sum of just two oscillating pairs behaves differently.
+
+\page
+\topic{2. What is inherited}
+Skolem, Mahler and Lech established the characteristic zero structure theorem in successive generality \cite{sk,ma,le}. It gives a finite union of progressions and a finite exceptional set. Berstel and Mignotte \cite{bm} studied decidable properties including infinitude. The classical low order decision results include Mignotte, Shorey and Tijdeman \cite{mst} and Vereshchagin \cite{ve}. These questions concern the location of zeros as well as their number.
+
+The rational ternary bound of six is due to Beukers \cite{be}. His account credits Berstel for the example. In the ternary row of Section 8.1, $u_{n+1}/4$ is Berstel's sequence with seed $(0,0,1)$. Beukers and Schlickewei \cite{bs} address the unit equation $x+y=1$ in a group of finite rank. Schmidt \cite{sch} and Amoroso and Viada \cite{av} give general uniform multiplicity bounds. Our small numbers use extra coefficient conditions throughout. The many-zero construction belongs to Bavencoffe and B\'ezivin \cite{bb}. We give the polynomial and prove our indexing formulas directly to avoid ambiguity about sign and seed conventions.
+
+The use of Strassmann's theorem for exponential polynomials is classical, for example van der Poorten \cite{vp}. The computational strategy of partitioning a recurrence into interpolable progressions and exhausting local capacities occurs in Bilu, Luca, Nieuwveld, Ouaknine, Purser and Worrell \cite{sms}. Their general simple-sequence decision result is conditional. Lipton, Luca, Nieuwveld, Ouaknine, Purser and Worrell \cite{ll} give the reversible result through order seven and a conditional result at order five. See also Kenison \cite{ke}. Bilu, Luca, Nieuwveld, Ouaknine and Worrell study Tribonacci zeros and twisted rational zeros \cite{tri,tw}. The dominant-root estimate for Pisot data below follows directly from a norm.
+
+Ouaknine and Worrell \cite{ow,ows} proved decidability of Positivity through order five and for simple sequences through order nine. For the classical status of the next orders see the July 2026 survey \cite{sur}. There are also December 2026 announcements concerning much broader decision problems \cite{report}. We neither assess their proofs nor assume a general decision algorithm. No assertion here requires a judgment about their status.
+
+Testing a resultant for cyclotomic factors is an existing algorithmic method \cite{am}. Counting degenerate polynomials by height has its own literature \cite{ds}. Our question concerns which sets of quotient orders can occur together. We use only elementary Galois theory and a small exhaustive calculation.
+
+\sub{Scope of the contributions}
+The specific constructions, simultaneous spectra and quantitative formulas below are submitted for scrutiny. We make no priority claim for the interpolation method, the general lower-bound construction or the decision results. Checking a finite certificate establishes its numerical claim independently of the history of the example.
+
+\page
+\topic{3. Interpolation in one residue cluster}
+Let $p$ be an odd prime. Divide out the common $p$-power from an integral seed after clearing denominators. Put $Y=E-1$, $b_j=(Y^ju)_0$ and
+\[
+ G(Y)=F(1+Y)=Y^d+\sum_{i<d}g_iY^i.
+\]
+The first $d$ differences form a primitive vector by triangularity. Newton's identity on nonnegative integers suggests
+\[
+ U(T)=\sum_{j\ge0} b_j\frac{T(T-1)\cdots(T-j+1)}{j!}.
+ \tag{1}
+\]
+Every reduction $Y^r\mapsto-\sum_{i<d}g_iY^{r-d+i}$ for $r\ge d$ costs at least $v_p(g_i)$ on its $i$th branch and decreases the exponent by $d-i$. Iteration to an exponent below $d$ bounds $v_p(b_j)$ from below by the least total cost. Use $v_p(0)=+\infty$.
+
+\sub{Local counting rule}
+If $v_p(b_j)-v_p(j!)$ tends to infinity and is nonnegative, (1) is a restricted series over $\Z_p$. The reduction $R$ is a polynomial. If $R\ne0$, its degree bounds the number of $p$-adic roots, and the sum of its root multiplicities in $\F_p$ also bounds that number. Indeed for any root $a\in\Z_p$ divide by $T-a$. For a series with coefficients $c_j$ the quotient coefficient at $i$ is $\sum_{j>i} c_j a^{j-1-i}$. It tends to zero, is integral, and reduction removes a factor $T-\bar a$. Iterate this argument. If the second bound is attained by distinct integer roots $Z$, division leaves a series whose reduction vanishes nowhere in $\F_p$. Consequently
+\[
+ v_p(u_n)=\sum_{z\in Z}v_p(n-z) \qquad(n\ge0).
+ \tag{2}
+\]
+This proof of the required Strassmann estimate includes the nonsplit case.
+
+\theo{1}{Two sharp bounds}
+If $p\ge2d$, $d\ge2$ and $F(X)\equiv(X-1)^d\pmod p$, then $M(F)=d-1$. There are also integral reciprocal examples of every degree $d=p-1$, $p\ge5$, with $M(F)=p$.
+
+For the first assertion the cost is at least $\lfloor j/d\rfloor$. For $kd\le j<(k+1)d$, $k\ge1$, Legendre's estimate $v_p(j!)\le(j-1)/(p-1)$ gives $v_p(j!)<k$. The excess tends to infinity. Thus the reduction is exactly $\sum_{j<d} \bar b_j\binom Tj$, nonzero of degree at most $d-1$. The seed $(0,\ldots,0,1)$ attains the bound. Its Hankel determinant is $\pm1$ by reflection. In fact every prescribed set of $d-1$ nonnegative indices occurs as the entire zero set of an integral solution. Solve the $d-1$ homogeneous equations in $d$ unknowns and clear denominators. The solution space has dimension one, since otherwise one could impose one more zero.
+
+\page
+\topic{3.1. Reciprocal examples with two extra zeros}
+Suppose $d=p-1$, $p\ge5$, all $g_i$ below the leading coefficient are divisible by $p$ and $p^2\mid g_i$ for $i<d-2$. Then a step of cost one drops at most two exponents. A step of cost at least two drops at most $d$. Thus $v_p(b_j)\ge 2(j-d+1)/d$ for $j\ge d$. For $p+1\le j<2p$ a drop of at least three costs two, and for $j\ge2p$ the displayed lower bound exceeds $(j-1)/d$. In particular the excess tends to infinity. Only $j=p$ can survive beyond the first $d$ terms, contributing a multiple of $T^p-T$. The reduction is nonzero and has degree at most $p$.
+
+For $p\ge7$ take any $t\equiv-1/2\pmod p$, $a=d-pt$, and
+\[
+ r=\frac{a^2-\binom d2+pt(d-2)}{p^2},\qquad
+ F=(X-1)^d+ptX(X-1)^{d-2}+p^2rX^2(X-1)^{d-4}
+             +p^2hX^{d/2}. \tag{3}
+\]
+Here $h\in\Z$. The numerator divided by $p$ is $d/2-t(d+2)+pt^2\equiv0\pmod p$. The polynomial is reciprocal with first three descending coefficients $1,-a,a^2$. The seed
+\[
+ (0,-a,-1,0,\ldots,0)
+\]
+gives $u_3=\cdots=u_{d+1}=0$, $u_{d+2}=1$, $u_{d+3}=a$, $u_{d+4}=0$ by direct substitution at steps zero through four. Thus
+\[
+ Z=\{0\}\cup\{3,\ldots,p\}\cup\{p+3\}
+\]
+has $p$ elements. Shifting to index three shows full order. Formula (2) follows. The quartic below supplies $p=5$.
+
+Any finite universal bound proved here forces nondegeneracy. A torsion pair would give a nonzero complex solution vanishing on an entire progression by subtracting the two exponentials. The linear conditions imposed on the seed have rational rows. A basis of their row span therefore gives a rational nonzero solution too.
+
+\sub{Two more infinite classes}
+For any $d\ge2$, $(X-1)^d-pkX^{d-1}$, with $p\ge2d$ prime and $pk>2^d+2$, has the first bound. On $|X|=1$ the second term dominates, and there is a real root above two. A monic integral factor supported inside the circle is impossible by its constant term. Thus this gives irreducible Pisot units of every degree. For a biquadratic splitting field take $(X^2-13X+1)(X^2-sX+1)$, $s=24+55k$, $k\ge0$. Both traces are $2$ modulo 11. The second discriminant is nonzero modulo 5 and has odd valuation at some prime since it lies strictly between successive squares. The first is $165$. Their square classes are independent, and $M=3$.
+
+\page
+\topic{4. Two exact five-zero families}
+\theo{2}{Salem and Pisot unit polynomials}
+For every integer $k\ge0$ use the following data, with $a$ local to its row.
+\[
+\begin{array}{ll}
+ S:& a=14+25k,\quad F_S=X^4-aX^3+X^2-aX+1,\\
+ P:& e=180+245k,\quad a=e^2/5,\quad b=24e-5,\\
+   & F_P=X^5-aX^4+bX^3-24X^2+eX-1.
+\end{array}
+\]
+Both are irreducible, with $M(F_S)=M(F_P)=5$. Each seed below attains the maximum and satisfies (2) at the indicated prime.
+\begin{center}
+\begin{tabular}{@{}cclll@{}}
+\toprule
+ & $p$ & Seed & Next four values & Complete $Z$\\
+\midrule
+$S$ & 5 & $(0,0,1,0)$ & $-1,0,0,-a$ & $0,1,3,5,6$\\
+$P$ & 7 & $(0,-b,0,e,0)$ & $0,5,0,e-5b$ & $0,2,4,5,7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $S$ divide by $X^2$ and set $y=X+1/X$. The equation is $y^2-ay-1=0$. One root exceeds $a$ and the other lies in $(-1,0)$. The discriminant $a^2+4$ is nonsquare. Above the smaller embedding $y^2-4$ is negative, so it cannot be a square in the real quadratic field. This proves irreducibility. There is one reciprocal pair of positive real roots, the larger above two, and one pair on the unit circle. This is a Salem polynomial. Its shifted coefficients below the leading term are
+\[
+ 3-2a,\quad 6-4a,\quad 7-3a,\quad 4-a.
+\]
+They satisfy the preceding $p=5$ test. Direct evaluation gives the first row and finishes Theorem 1.
+
+For $P$, $a>1+b+24+e+1$ for $e\ge180$. Rouch\'e's theorem on the unit circle puts four roots inside. Since $F_P(2)<0$, the fifth is real and above two. The same constant term argument proves irreducibility. This polynomial defines a Pisot unit. The identities $24e-b=5$ and $5a=e^2$ give the second row. Both rows are primitive at their indicated primes. Irreducibility gives full order for any nonzero rational seed, since its least polynomial divides the corresponding $F$.
+
+\sub{The quintic cost calculation}
+From constant term upwards the coefficients of $F_P(1+Y)$ below degree five are
+\[
+ -a+b-24+e,\quad 5-4a+3b-48+e,\quad
+ 10-6a+3b-24,\quad 10-4a+b,\quad 5-a .
+\]
+At $k=0$ they are $-2009,-12838,-25949,-21595,-6475$. The residues modulo 49 are unchanged as $k$ varies. All are divisible by 7, the first two by 49, and $24g_2/7\equiv2\pmod7$.
+
+\page
+\topic{4.1. Why the degree seven reduction costs five}
+Each reduction in the quintic costs at least a third of its drop. For $j\ge8$,
+$(j-4)/3>(j-1)/6$. For $j=5,6$ the cost is at least one. At $j=7$ only $-g_2Y^4$ survives modulo 49 after reducing $Y^7$, so that $b_7\equiv-g_2 b_4\pmod{49}$. Since $6!\equiv-1\pmod7$,
+\[
+ R(X)=f(X)+2c(X^7-X),\qquad
+ f=\sum_{j=0}^4\bar b_j\binom Xj,\qquad c=[X^4]f.
+\]
+If $c=0$ the bound is three. Otherwise divide by $c$ and translate to remove the cubic coefficient. Translation fixes $X^7-X$ over $\F_7$. Write the resulting quartic part as $X^4+uX^2+vX+w$.
+
+\sub{A finite proof of the residue bound}
+For each $x\in\{0,\ldots,6\}$ take the index, starting at zero, of the first nonzero entry modulo 7 in
+\[
+ (x^4+ux^2+vx+w,\ 4x^3+2ux+v+5,\ 6x^2+u,\ 4x,\ 1).
+ \tag{4}
+\]
+These are the coefficients through degree four after replacing $X$ by $x+T$. Sum the indices over $x$. The maximum is five. The full list of attaining triples is
+\[
+ (1,0,1),\ (1,1,6),\ (2,0,4),\ (2,1,3),\ (4,0,2),\ (4,1,5).
+\]
+For reproducibility the entire bound can be checked by the following finite loop. The Lean proof checks the inequality on this grid by kernel reduction. The separate integer verifier checks the 2401 monic quartics before translation and counts 42 attaining polynomials.
+\begin{verbatim}
+for u,v,w in {0,...,6} cubed:
+    total = 0
+    for x in {0,...,6}:
+        i = 0
+        while entry(i,u,v,w,x) mod 7 == 0: i = i+1
+        total = total+i
+    check total <= 5
+\end{verbatim}
+The local counting rule now proves Theorem 2 and (2). In the quintic the two residual degrees have no further rational residue to contribute.
+
+\sub{Independent integer tail checks}
+For $S$ the value at index seven is negative, at most each of the preceding three. If $x,y,z,w$ list the state backwards, $x<0$, $x\le y\le z\le0$ and $x\le w$, then $ax-y+az-w\le x$ for $a\ge3$. For $P$ start at index eight. If the newest value is $x<0$ and the preceding four lie in $[x,-x]$, the next is at most $(a-b-24-e-1)x\le x$. These are the invariants used for both full witness proofs in Lean.
+
+\page
+\topic{5. From a count to an effective search}
+A bound on the number of roots alone cannot bound the largest index. Here is a separate size estimate for all nonzero rational seeds in Theorem 2 and for the Pisot class following (3). Use integral data with common factors removed. Put
+\[
+ D(z)=z^dF(1/z),\quad
+ B(z)=\left(D(z)\sum_{i<d}s_i z^i\right)\bmod z^d,
+ \quad A(X)=X^{d-1}B(1/X).
+\]
+Let $R=1+\max_{i<d}|f_i|$, $L=\sum_{i<d}|[z^i]B|R^{d-1-i}$ and define
+\[
+ C=(d-1)L^d(2R)^{d(d-1)/2},\qquad N=\lfloor\log_2 C\rfloor.
+ \tag{5}
+\]
+Every zero is at most $N$. Indeed the generating function is $B/D$. Its expansion gives
+\[
+ u_n=\sum_{F(\alpha)=0}\frac{A(\alpha)}{F'(\alpha)}\alpha^n.
+\]
+The roots have modulus at most $R$ by the geometric series bound. The product of the $A(\alpha)$ is a nonzero integer by irreducibility. Hence $L^{1-d}\le |A(\alpha)|\le L$. The product of all pairwise distances is at least one by the discriminant. Consequently $|F'(\lambda)/F'(\alpha)|\le (2R)^{d(d-1)/2}$ for any two roots. The dominant root $\lambda>2$ has all rivals of modulus at most one. A zero requires $2^n\le C$, proving (5).
+
+\sub{Lift only as far as the size estimate requires}
+Take $K=\min\{k\ge1:p^k>N\}$. Test residues modulo $p$ and keep those $r\le N$ with $u_r\equiv0\pmod p$. At level $k\ge1$ put
+\[
+ c_r=(u_{r+p^k}-u_r)/p^k\pmod p,\qquad
+ u_{r+jp^k}\equiv u_r+jp^kc_r\pmod{p^{k+1}}.
+\]
+The formula follows by binomial expansion of the integral restricted series (1). When $c_r\ne0$ take the unique digit $j\equiv-(u_r/p^k)c_r^{-1}\pmod p$. Otherwise take all digits if $p^{k+1}\mid u_r$, and none if it fails. Discard indices above $N$. At depth $K$ test the remaining terms exactly. For example, with $k=0$ in the parameter of Theorem 2, the last lists before exact evaluation are
+\begin{center}
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Family & $N$ & $K$ & Remaining indices\\
+\midrule
+$S$ & 50 & 3 & $0,1,3,5,6,25,26,30,31,50$\\
+$P$ & 393 & 4 & $0,2,4,5,7,343,350$\\
+\bottomrule
+\end{tabular}
+\end{center}
+An integer can approximate a known zero without being equal to it. The last two entries for $P$ illustrate why the precision cutoff must include an exact test.
+
+\page
+\topic{5.1. Large reciprocal orders and late first zeros}
+There are also explicit horizons for infinitely many of the higher dimensional sharp examples (3). Here are sufficient parameters. Write $d=2m$, $t<0$ and let $B_0=F-p^2hX^m=\sum b_iX^i$. Define
+\[
+ S_0=\sum_i|b_i|,\quad R_0=2+2d^2 S_0^2,\quad
+ h<0,\qquad p^2|h|>S_0 R_0^m .
+\]
+There is a positive root $\lambda>R_0$, strictly larger in modulus than every other root. In fact $B_0(r)/r^m$ increases strictly for $r\ge R_0$ since the leading term of its derivative dominates the remaining terms by $mr>dS_0$. At $R_0$ its value is less than $p^2|h|$.
+
+For $r\ge R_0$, compare $|B_0(re^{i\theta})|^2$ with $B_0(r)^2$. The top cross term in the difference is $2ar^{2d-1}(1-\cos\theta)$, where $a=d-pt>0$. The other cross terms have combined absolute value at most
+$2d^2 S_0^2r^{2d-2}(1-\cos\theta)$ by $1-\cos(j\theta)\le j^2(1-\cos\theta)$. This proves strict dominance, including at the boundary $r=\lambda$.
+
+For $4\mid d$ in (3) take even $t$ in the required class and $h\equiv2\pmod4$. Then $r$ in (3) is even since $\binom d2$ is even. The polynomial $F(1+Y)$ is Eisenstein at two, so $F$ is irreducible. There are infinitely many such primes $p\equiv1\pmod4$ by taking odd prime divisors of $(2p_1\cdots p_j)^2+1$. For any choice above with simple roots and a full order seed one may also proceed without irreducibility since the numerator has no common root with $F$.
+
+With $R,C$ from (5), take $J=(2R^2)^{d!}$. For a rival $\mu$, the nonzero algebraic integer $\lambda^2-\mu\bar\mu$ has degree at most $d!$ and all conjugates bounded by $2R^2$. Its norm gives $1-|\mu|/\lambda\ge 1/J$. Thus $(|\mu|/\lambda)^J\le1/2$ by the binomial inequality. The estimate in (5) now gives the valid horizon $J(1+\lfloor\log_2 C\rfloor)$. The same lifting procedure applies. No uniform dominance condition on every $h$ in (3) is needed for the count.
+
+\sub{The logarithmic scale is necessary}
+Use the two-sided extensions of either row in Theorem 2. They have no negative zeros, since any such zero would give six nonnegative zeros after a shift. The unit constant term makes backward iteration integral. For $T\ge0$ use seed $(u_{-T},\ldots,u_{d-1-T})$. The first and last zeros are exactly $T$ and $T+\max Z$. The seed height is at most $H_0(1+\sum_{i=1}^d|f_i|)^T$ with $f_d=1$ and original height $H_0$. Together with (5), this proves sharp logarithmic order in the seed height for fixed $F$.
+
+\page
+\topic{6. Signs on oscillating spectra}
+Write $z=(3+4i)/5$, $w=(5+12i)/13$, $x_j=\Re z^j$, $y_j=\Re w^j$ for all integral $j$. For $v\in\{z,w,z^2\}$ put
+\[
+ Q_v(r)=X^2-2r(\Re v)X+r^2 .
+\]
+These phases have infinite order. In the Gaussian rationals $z=(2+i)/(2-i)$ and $w=(3+2i)/(3-2i)$, so valuations at the respective Gaussian primes give multiplicative independence. The rotation by $z$ is dense, with every nonempty open arc visited infinitely often. Arbitrarily small nonzero steps modulo one turn follow by pigeonholing the powers. Repeating such a step gives arbitrarily fine nets starting in every tail. Simultaneous returns of $(z,w)$ arbitrarily near $(1,1)$ follow by the same pigeonhole argument on a square.
+
+\theo{3}{Three explicit phase diagrams}
+Let $q,b>0$ and $a\in\Q$, all parameters rational. Consider
+\[
+\begin{array}{ll}
+ V_n=q^n x_n-bx_{2n}, & Q_z(q)Q_{z^2}(1),\\
+ W_n=a-q^nx_{n-1}-5^{-n}y_{n-1}, & (X-1)Q_z(q)Q_w(1/5),\\
+ H_n=a+q^n(25x_{2n}-60x_n), & (X-1)Q_z(q)Q_{z^2}(q).
+\end{array} \tag{6}
+\]
+The right sides specify annihilators. Initial data are these formulas at $n=0,\ldots,d-1$. The roots are distinct and nondegenerate, even at collisions, by the phase calculation. All coefficients in the exponential expansions are nonzero except the constant component when $a=0$. Thus the orders are exact with this exception. Multiplying by $D L^n$ for suitable positive integers $D,L$ clears denominators without changing signs. Take $L$ divisible by all denominators of the polynomial coefficients, then clear the transformed seed with $D$.
+
+\sub{Order four}
+Every member has infinitely many negatives. Both contributions are negative whenever $x_n<-1/\sqrt2$ because $x_{2n}=2x_n^2-1$. The first negative is exactly
+\[
+ n_0(V)=
+ \begin{cases}
+ 0& b>1,\\
+ 2& b\le1,\quad 175q^2>527b,\\
+ 3& b\le1,\quad 175q^2\le527b .
+ \end{cases}
+\]
+Indeed $V_1>0$, $625V_2=527b-175q^2$ and $15625V_3=-14625q^3-11753b$. In general an oscillatory spectrum without a positive real root cannot supply a nonzero eventually nonnegative simple recurrence. After normalization by its largest active modulus the leading sum has mean zero and positive mean square by geometric summation. Eventual nonnegativity and a vanishing remainder would force mean absolute value zero, contradicting boundedness and positive mean square.
+
+\page
+\topic{6.1. Two order five transitions}
+For $0<q\le1$ the following are exact. When $q>1$ both families have infinitely many negatives for every $a$.
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+ & All indices & Ultimately, $q<1$ & Ultimately, $q=1$\\
+\midrule
+$W$ & $a\ge\max(64/65,q+1/5)$ & $a>0$ & $a\ge1$\\
+$H$ & $a\ge\max(35,43q)$ & $a>0$ & $a\ge43$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row if the first entry in the maximum exceeds $a$, then $n_0=0$. Otherwise if the second exceeds $a$, then $n_0=1$. Equality in either comparison is allowed by positivity.
+
+For $W$ the two losses at zero and one are exactly the entries of the maximum. For $n\ge1$ a square certificate is
+\[
+ W_n=(a-q-1/5)+(q-q^n)+(1/5-5^{-n})
+ +\tfrac12 q^n|1-z^{n-1}|^2+\tfrac12 5^{-n}|1-w^{n-1}|^2.
+\]
+ At $q=1,a=1$ the tail is strictly positive for $n\ge2$ because $1-x_{n-1}\ge5^{1-n}>5^{-n}$ by integrality and infinite order. For $a<1$ density supplies infinitely many failures at $q=1$. For $q<1$ the limit is $a$, and at zero intercept simultaneous returns make both subtracted cosines positive infinitely often.
+
+For $H$ a sharp certificate on $[-1,1]$ is
+\[
+ h(x)=25(2x^2-1)-60x,\qquad h(x)+43=2(5x-3)^2.
+\]
+The minimum is attained at $x_1=3/5$, and $h(1)=-35$. For $n\ge1$ the decomposition
+\[
+ H_n=(a-43q)+43(q-q^n)+2q^n(5x_n-3)^2
+\]
+proves the all-index assertion. Density proves the necessary ultimate bounds including failure at $a=0$ for $q<1$. The exact integer certificate uses $(X_n,Y_n)$ from $(3+4i)^n$ and $D_n=5^n$. Then $X_n^2+Y_n^2=D_n^2$ and
+\[
+ 25(X_n^2-Y_n^2)-60X_nD_n+43D_n^2=2(5X_n-3D_n)^2.
+\]
+
+\sub{Effective first failure above the collision}
+Every seven consecutive powers of $z$ contain one with real part at least $3/5$. Indeed the angle $\theta$ lies between $\pi/4$ and $\pi/3$, so the largest gap among the first seven points is at most $2\theta$. Also $h(x)\le-35$ for $3/5\le x\le1$. For $q>1$ let $N_W,N_H$ be the least $j\ge0$ with $3q^j>5(a+1)$ and $35q^j>a$, respectively. For either row $U$ the exact first index is $\min\{0\le n\le N_U+6:U_n<0\}$. This bounded formula uses only rational comparisons. Apply the seven-point argument in every later block to obtain infinitely many failures. For $q=101/100$, $W$ first fails at 82 and 116 for $a=2,3$ respectively, and $H$ at 21 for $a=50$. Delays are unbounded as $q$ decreases to one at these strict positive margins, by continuity on every finite prefix.
+
+\page
+\topic{6.2. Sharp delay as the radii separate}
+There is a finer statement in Theorem 3 than divergence of the first failure. Fix a rational $a>6/5$ for $W$ or $a>43$ for $H$. Write $K=1$ or $43$, respectively, and for rational $q>1$ put
+\[
+ c=\log(a/K),\qquad T(q)=c/\log q,\qquad n(q)=n_0(U).
+\]
+Then as $q$ decreases to one,
+\[
+ \frac{n(q)}{T(q)}\longrightarrow1,\qquad
+ \liminf(n(q)-T(q))=0,\qquad \limsup(n(q)-T(q))=+\infty .
+\]
+Thus the leading constant is exact while even a bounded additive error is impossible. The point of the strict margins on $a$ is to exclude an earlier transient.
+
+\sub{The leading scale}
+Write $U_n=a-q^n L(z^n)+r_n$. For $W$ take $L(\xi)=\Re(\xi/z)$ and $r_n=-5^{-n}y_{n-1}$. For $H$ take $L(\xi)=-h(\Re\xi)$ and $r_n=0$. In each case $L$ has maximum $K$ on a finite set containing $z$, with
+\[
+ 0\le K-L(\xi)\le50|\xi-z|^2
+\]
+on the circle by the square identities. Every finite prefix is strictly positive at $q=1$, so $n=n(q)$ tends to infinity. At failure $q^nK>a-5^{-n}$, whence $n\log q\ge c-O(5^{-n})$. In particular $n\ge T/2$ eventually, and substitution now gives $n\ge T-o(1)$.
+
+For fixed $\epsilon>0$, any block of a sufficiently large fixed length visits the open arc where $L>K\exp(-\epsilon c/2)$. This follows by taking a finite net of consecutive powers and rotating it to the start of the block. Start at $\lceil(1+\epsilon)T\rceil$. At the visit the loss $q^nL$ exceeds $a\exp(\epsilon c/2)$ and the remainder is negligible, giving the desired upper limit.
+
+\sub{Both extremes of the error}
+By pigeonholing the rotation there are unbounded integers $j$ with $|z^j-1|\le2\pi/j$. Indeed among the first $N+1$ powers two have angular distance at most $2\pi/N$, and no fixed positive difference can recur for arbitrarily large $N$. Put $m=j+1$. Choose rational $q$ with
+\[
+ c+m^{-3/2}<m\log q<c+2m^{-3/2}.
+\]
+The loss at $m$ exceeds $a$ by more than $5^{-m}$ for large $m$, since its deficit from the maximum before scaling is $O(m^{-2})$. Hence $n\le m$ and $m-T=O(m^{-1/2})$, proving the lower limit.
+
+Conversely fix $B\ge1$. Choose a closed arc with interior avoiding every inverse rotation through $0,\ldots,B$ steps of the finite maximizing set. For arbitrarily large $m$ with $z^m$ on this arc, $L(z^{m+j})\le K-\delta$ uniformly for $0\le j\le B$ with $\delta>0$. Choose rational $q$ so that $m-2/3<T<m-1/3$. The lower estimate forces $n\ge m$. Throughout the block $q^{m+j}\to a/K$ uniformly, so all its terms are positive. Since $B$ was arbitrary the upper limit follows.
+
+\page
+\topic{7. Which quotient orders coexist?}
+For a rational polynomial $F$ let $\spec(F)$ consist of the orders $m>1$ of all torsion quotients of its distinct nonzero roots. Remove factors $X$ and clear denominators first. Write $F=c\prod_{i=1}^s(X-\alpha_i)$, listing repetitions.
+
+\theo{4}{Complete spectra in degrees four and five}
+Every spectrum in these degrees is a subset of
+\[
+ \mathcal M=\{2,3,4,5,6,8,10,12\}.
+\]
+There are exactly 24 possibilities in degree four and 30 in degree five, including the empty set. The table on the next page generates them by unions with a degree budget. All have simple monic integer realizations.
+
+\sub{An order restriction}
+The cyclotomic Galois group for an occurring $m$ is a quotient of a subgroup of $S_5$. Every prime $l\mid m$ gives a cyclic quotient of order $l-1$, so $l$ is among $2,3,5,7$ by the available permutation orders. The factor 25 is impossible by its cyclic quotient of order 20. Neither 7 nor 9 can divide $m$. Otherwise choose $l=7$ or 9 dividing $m$ and lift a generator of $(\Z/l)^*$ to $\sigma$. Its order is six, so it acts by a transposition and a three-cycle. The pair giving the quotient must cross these cycles because the quotient has an orbit of length at least six. Let $\zeta=\alpha/\beta$, with $\beta$ in the two-cycle. Then $\sigma^3(\zeta)/\zeta=\beta/\sigma^3(\beta)$ is fixed by $\sigma^2$. If $u$ describes the action of $\sigma$ on $\zeta$, this says $m\mid(u^3-1)(u^2-1)$, impossible modulo $l$ for a generator.
+
+The remaining unit group is a 2-group. Its order is at most four since a Sylow 2-subgroup of $S_5$ is dihedral of order eight and cannot have an abelian quotient of order eight. The integers with $\varphi(m)\le4$, $m>1$, give exactly $\mathcal M$.
+
+\sub{Exact test and separation}
+Compute the integral polynomial
+\[
+ P(T)=\Res_X(F(X),F(TX))=c^{2s}\prod_{i,j}(T\alpha_i-\alpha_j).
+\]
+Then $m\in\spec(F)$ precisely when $\Phi_m\mid P$. This tests any bounded trace and height cone without a squarefreeness assumption. Repeated roots affect the exponent at $T=1$. The monic factors are $T+1,T^2+T+1,T^2+1,\sum_{j=0}^4T^j,T^2-T+1,T^4+1,\Phi_5(-T),T^4-T^2+1$ in the displayed order.
+
+For $m$ absent, $\prod_{\zeta\text{ primitive}}P(\zeta)$ is a nonzero integer. Put $B=2^{s^2}\mathcal M_F^{2s}$, with Mahler measure $\mathcal M_F=|c|\prod_i\max(1,|\alpha_i|)$. Every factor $|P(\zeta)|\le B$. Isolating one linear factor also gives $|\zeta\alpha_i-\alpha_j|\ge 2 B^{-\varphi(m)}$ by bounding all other factors the same way.
+
+\page
+\topic{7.1. Exhaustion and integer realizations}
+Partition the distinct roots by torsion quotient. A class of size $k\ge2$ which is moved by Galois must have $k=2$ and exactly two conjugate classes. Their contribution is a singleton of cost four. Orders $8,10,12$ in this case are realized by
+\[
+ X^4-tX^3+(t+n)X^2-2nX+n,\quad
+ (t,n)=(4,2),(5,5),(4,1),
+\]
+respectively. These are products of $X^2-uX+u$ for the two roots of $u^2-tu+n$. The two moduli differ and the sum of a quotient and its inverse inside a pair is $u-2$.
+
+For a stable class write its roots $\alpha\zeta_m^i$ with $i\in A$, $0\in A$, where $m$ is the order of the difference group. Then $m\mid120$ and $\gcd(m,A)=1$. Every unit $u$ modulo $m$ admits a translation $b\in A$ with $uA+b=A$ by Galois stability. The following loop gives the necessary list. Each line in the table gives the set and a witness, encoded by coefficients from constant upwards, with the final monic one omitted.
+\begin{verbatim}
+for m dividing 120, m > 1:
+    C = {i in 1,...,m-1 with m/gcd(m,i) in M}
+    for A = {0} union a subset of C of size k-1:
+        D = {m/gcd(m,i-j) for distinct i,j in A}
+        if gcd(m,A)=1 and D subset M and
+           for every unit u some b in A satisfies uA+b=A:
+            retain (k,D) once
+\end{verbatim}
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{\qquad}cll@{}}
+\toprule
+$k$ & $\spec$ & Coefficients & $k$ & $\spec$ & Coefficients\\
+\midrule
+2&2&$-1,0$ &4&$2,6,12$&$-9,9,0,-3$\\
+2&3&$1,-1$ &4&$4,6,12$&$36,-36,18,-6$\\
+2&4&$2,-2$ &4&$3,4,12$&$4,-4,2,-2$\\
+2&6&$3,-3$ &4&$2,3,12$&$1,-1,2,-1$\\
+3&3&$-1,0,0$ &4&$2,12$&$3,0,-3,0$\\
+3&$2,4$&$-1,1,-1$ &5&5&$-1,0,0,0,0$\\
+3&$3,6$&$-8,8,-4$ &5&$2,3,6$&$-1,1,-1,1,-1$\\
+4&$2,4$&$-1,0,0,0$ &5&$2,4,8$&$-1,1,0,0,-1$\\
+4&5&$1,-1,1,-1$ &5&$5,10$&$-32,32,-16,8,-4$\\
+4&$2,3,6$&$9,-9,6,-3$ &5&$2,3,6,12$&$-1,1,1,-1,-1$\\
+4&$2,4,8$&$-4,4,0,-2$ &5&$2,3,4,6,12$&$-32,32,-24,12,-4$\\
+4&$2,8$&$2,0,-2,0$ &5&$2,3,4,12$&$-1,0,-1,1,0$\\
+4&$5,10$&$25,-25,15,-5$ &&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Check each row by the eight monic divisions of Section 7. Take the empty set and all unions of one or two rows, including the three extra singletons above, of total cost at most $d$. This gives 24 and 30 distinct sets. Rescale the roots of the second factor by an integer large enough to separate moduli, then fill unused degrees by distinct larger positive integers. This proves sufficiency without any assumption that all affine actions lift.
+
+\page
+\topic{7.2. A bounded trace and height census}
+As a finite application consider $F=X^d+\sum_{j<d} f_j X^j$ with
+\[
+ 1\le |f_0|\le2,\qquad |f_{d-1}|\le1,\qquad |f_j|\le2\quad (1\le j<d-1).
+\]
+These are $12\cdot5^{d-2}$ monic polynomials. Here are all spectra present. Each entry is an ordered pair giving the number of simple polynomials followed by the number with a repeated root. Thus a repeated root alone need not cause degeneracy.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+$\spec$ & $d=4$ & $d=5$ & $\spec$ & $d=4$ & $d=5$\\
+\midrule
+$\varnothing$ & $(246,0)$ & $(1294,10)$ & $2,3,6,12$ & $(0,0)$ & $(2,0)$\\
+$2$ & $(18,2)$ & $(74,6)$ & $2,3,12$ & $(2,0)$ & $(0,0)$\\
+$3$ & $(10,2)$ & $(56,4)$ & $2,4$ & $(6,0)$ & $(12,4)$\\
+$4$ & $(0,2)$ & $(4,0)$ & $2,4,8$ & $(0,0)$ & $(2,0)$\\
+$5$ & $(2,0)$ & $(8,0)$ & $2,8$ & $(2,0)$ & $(4,0)$\\
+$8$ & $(0,0)$ & $(2,0)$ & $3,4$ & $(2,0)$ & $(0,0)$\\
+$2,3$ & $(2,0)$ & $(8,0)$ & $3,4,6$ & $(0,0)$ & $(2,0)$\\
+$2,3,6$ & $(4,0)$ & $(4,2)$ & $2,3,4,12$ & $(0,0)$ & $(2,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reproduction requires only the coefficient loops above. Form $P$ of Section 7 by Sylvester determinants at $0,\ldots,d^2$ and Newton interpolation. Divide out $T-1$ and the eight indicated cyclotomic polynomials, repeating each division as long as it is exact. The order at 1 is the sum of the squares of the root multiplicities, so equality to $d$ detects simplicity. The spectra are read off from the remaining eight exponents. For example $F=X^4+1$ has
+\[
+ P(T)=(T-1)^4(T+1)^4(T^2+1)^4.
+\]
+It supplies orders two and four although neither $\Phi_2$ nor $\Phi_4$ divides $F$ itself.
+
+\sub{A second test with companion matrices}
+For the companion $C$ of any member of the box form the matrices
+\[
+ H_m=\big(\operatorname{tr} C^{m(i+j)}\big)_{0\le i,j<d},\qquad m=1,120.
+\]
+Their ranks count distinct $m$th powers of roots. In fact if these powers are $\beta_1,\ldots,\beta_r$ with multiplicities $e_j$, the matrix factors as $V\operatorname{diag}(e_j)V^{\mathsf T}$ with $V_{ij}=\beta_j^i$. The leading $r$ rows of $V$ are invertible, so the leading minor of size $r$ is nonzero and larger minors vanish. This remains true for repeated roots by triangularizing $C$.
+
+Thus degeneracy is equivalent to a strict rank drop. This gives independent totals of 54 and 196 degenerate polynomials, respectively, including 6 and 16 with repeated roots. The second test uses only integral matrix powers and determinants. It verifies the totals independently of polynomial interpolation.
+
+\page
+\topic{8. Recovering zeros before the initial vector}
+\theo{5}{A lower bound and three complete examples}
+For $d\ge3$ let $A=(-2)^{d-1}$ and take the Bavencoffe and B\'ezivin polynomial
+\[
+ B_d(X)=\frac{X^{d+1}+AX-2A}{X+2}
+ =\sum_{j=0}^{d-1}(-2)^jX^{d-j}-A .
+\]
+There exist nondegenerate integer sequences of exact order $d$ with at least
+\[
+ \binom{d+1}{2}-1+\mathbf1_{2\mid d}
+\]
+nonnegative zeros. For $d=4$ the construction below gives eleven. The corresponding exact counts for the selected examples at $d=3,5$ are six and fourteen.
+
+\sub{Order and nondegeneracy}
+Under $y=2/X$ the reciprocal monic polynomial is $y^d-2y^{d-1}+\cdots+2(-1)^d$, Eisenstein at two. Its roots have $v_2(y)=1/d$ and $y^d(y-1)=2(-1)^{d-1}$. If $y,\zeta y$ are roots for a torsion element $\zeta\ne1$, then
+\[
+ (\zeta^{d+1}-1)y=\zeta^d-1.
+\]
+Neither side vanishes. Recall that $v_2(1-\eta)$ is zero when the order has nontrivial odd part, and $1/2^{j-1}$ for order $2^j$. Indeed odd roots reduce injectively by separability, and the conjugate factors at $1$ in $\Phi_{2^j}$ have equal valuation and product two. Any odd part of the order of $\zeta$ must divide $d$ by the equation. If nontrivial, it makes the left valuation $1/d$, forcing $d$ a power of two, a contradiction. For order $2^j$ and odd $d$ the right valuation cannot exceed the valuation of $\zeta^{d+1}-1$. For even $d$ write $e=v_2(d)<j$. Then $d(2^e-1)=2^{j-1}$ forces $e=1,d=2$. This proves the assertion.
+
+\sub{Forward zeros}
+With seed $(1,0,\ldots,0)$ the generating function is
+\[
+ \frac{1+2Az^d}{1+Az^d(1-2z)}
+ =1+\sum_{j\ge1}(-1)^{j-1}A^jz^{dj}(1+2z)(1-2z)^{j-1}.
+\]
+The gaps $jd+r$, $0\le j\le d-2$, $j<r<d$, contribute $d(d-1)/2$ zeros. For $j=2i$, $1\le i<d$, the coefficient at $(2d+1)i$ vanishes by equal central binomial coefficients with opposite signs. The preceding block ends $d+1-i$ indices earlier and the next starts $d-i$ indices later. These give $d-1$ further zeros.
+
+
+\page
+\topic{8.1. Backward extension and local certificates}
+Let $w_j=2^ju_{-j}$. From the reciprocal recurrence and the initial zeros one gets $w_0=1$, $w_1=\cdots=w_d=2$. Equivalently use $w_j=w_{j-1}+2(-1)^{d-1}w_{j-d-1}$ from the transformed equation, starting with $w_{1-d}=\cdots=w_{-1}=0$. This gives $w_1,\ldots,w_d$ by starting at $j=2$ after computing $w_1$ from the degree $d$ recurrence. Thus $w_{d+1}=0$ for even $d$. Shift the origin to $-d-1$ and clear denominators. In degree four $w_{25}=0$ as well. At origin $-25$ multiplication by $2^{18}$ gives the seed in the table. The other rows retain origin zero.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cllrrr@{}}
+\toprule
+$d$& $B_d$ & Seed & $p$ & $m$ & Hankel determinant\\
+\midrule
+3&$X^3-2X^2+4X-4$&$1,0,0$&163&162&$-16$\\
+4&$X^4-2X^3+4X^2-8X+8$&$0,-9,-24,-44$&139&138&64\\
+5&$X^5-2X^4+4X^3-8X^2+16X-16$&$1,0,0,0,0$&1811&905&65536\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $C$ advance a column of $d$ consecutive terms. In each row $C^m\equiv I\pmod p$. For a compact check, the first row of $C^m$ modulo $p^2$ is given below. Subsequent rows are obtained by right multiplication by $C$.
+\[
+\begin{array}{c|l}
+3&(14997,13366,25754)\\
+4&(15708,8201,5143,3892)\\
+5&(3104055,758809,1055813,392987,516135)
+\end{array}
+\]
+The following lists give all $0\le r<m$ with $p\mid u_r$, and below each list the corresponding $u_{r+m}/p\bmod p$. Every listed $u_r$ is exactly zero. To verify the lists start with the given seed, append $-\sum_{i<d} f_i u_{j+i}$ at index $j+d$ up to $2m-1$, and retain residues as specified. The determinants use $(u_{i+j})_{0\le i,j<d}$.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+$d$ & Zero residues and slopes in matching order\\
+\midrule
+3&$1,2,5,7,14,53$\\
+ &$143,125,155,38,65,71$\\
+4&$0,20,26,27,28,31,32,34,36,43,52$\\
+ &$129,76,16,73,76,50,135,104,2,45,26$\\
+5&$1,2,3,4,7,8,9,11,13,14,19,22,33,44$\\
+ &$938,1726,1784,6,589,1334,851,925,1126,96,87,1563,1546,608$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $C^m=I+pD$. On class $r$ the series (1) in the progression index has differences given by the first coordinate of $(pD)^j C^r s$. Outside the lists the reduction is a nonzero constant. On the lists divide by $p$. All $j\ge2$ vanish on reduction since $j-1>v_p(j!)$. The linear coefficient is the printed unit, so there is exactly one zero per listed class.
+
+\page
+\topic{9. A direct integer proof at 139}
+For clarity we record the alternative exclusion argument checked in Lean. In the quartic row of Section 8.1 put $p=139$. A sequence $f$ satisfying the displayed quartic recurrence has
+\[
+ f(n+138)-f(n)=139\sum_{i=0}^3 d_i f(n+i)
+\]
+with $d_i$ the first row of $(C^{138}-I)/139$. Compute the numerator row by starting with $(1,0,0,0)$ and iterating
+\[
+ (a,b,c,d)\longmapsto(-8d,a+8d,b-4d,c+2d)
+\]
+138 times before subtracting $(1,0,0,0)$. This proves periodicity modulo $p$ for every integral solution. Let $s$ be any positive multiple of 138 and suppose
+\[
+ f(n+s)-f(n)=A g(n)\qquad(A\in\Z\setminus\{0\})
+\]
+with $g$ integral. Then $g$ satisfies the same recurrence by cancellation. Therefore $h(n)=(g(n+s)-g(n))/p$ is integral and also satisfies it. Periodicity of $h$ gives $g(n+sj)\equiv g(n)+pjh(n)\pmod{p^2}$ by summation. Summing once more gives, with integral $z$ depending on $n,j$,
+\[
+ f(n+sj)-f(n)=A\left(jg(n)+p\binom j2 h(n)+p^2z\right).
+\]
+At $j=p$ the new stride is $sp$, the new scalar is $Ap$ and the new sequence agrees with $g$ modulo $p$. If $g(n)$ is a unit, any positive return time $j$ in these coordinates must be divisible by $p$. Iterating would divide a positive integer by $p$ indefinitely. The finite table supplies the required units and exact zeros, completing the integer proof.
+
+\topic{Scope Boundary Ledger}
+\textbf{Lean 4.36.0.} The kernel checks the preceding argument and the eleven-zero equivalence for all natural indices. It also checks the two full parametric witness zero sets by integer inequalities, the translated grid bound (4), the Gaussian norm, the square identity, the all-index harmonic criterion for $q\le1$ and the strict order four sign at index three. The project imports only Init and its own files.
+
+\textbf{Exact computation.} Integer and rational code generates the three local tables, the simultaneous spectra with cyclotomic exponents and residual cofactors, and selected phase, valuation and horizon examples. Examples in parameter grids serve as checks on the formulas.
+
+\textbf{Mathematical proofs.} The infinite interpolation argument, cost estimates, universal ceilings, norm and root bounds, density arguments, Galois reduction and general lower bound are proved in the text. The spectrum enumeration and two of the three large residue tables use finite arithmetic outside Lean. No formal verification of the full article or external novelty assessment is claimed.
+
+\page
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{sk} T. Skolem. Ein Verfahren zur Behandlung gewisser exponentialer Gleichungen und diophantischer Gleichungen. Comptes Rendus du huitième Congrès des Mathématiciens Scandinaves (1934), 163 to 188.
+\bibitem{ma} K. Mahler. Eine arithmetische Eigenschaft der Taylor-Koeffizienten rationaler Funktionen. Proc. Akad. Wet. Amsterdam 38 (1935), 50 to 60.
+\bibitem{le} C. Lech. A note on recurring series. Arkiv för Matematik 2 (1953), 417 to 421.
+\bibitem{bm} J. Berstel and M. Mignotte. Deux propriétés décidables des suites récurrentes linéaires. Bull. Soc. Math. France 104 (1976), 175 to 184.
+\bibitem{mst} M. Mignotte, T. N. Shorey and R. Tijdeman. The distance between terms of an algebraic recurrence sequence. J. Reine Angew. Math. 349 (1984), 63 to 76.
+\bibitem{ve} N. K. Vereshchagin. Occurrence of zero in a linear recursive sequence. Math. Notes 38 (1985), 609 to 615.
+\bibitem{be} F. Beukers. The zero-multiplicity of ternary recurrences. Compositio Math. 77 (1991), 165 to 177.
+\bibitem{bs} F. Beukers and H. P. Schlickewei. The equation $x+y=1$ in finitely generated groups. Acta Arith. 78 (1996), 189 to 199.
+\bibitem{sch} W. M. Schmidt. The zero multiplicity of linear recurrence sequences. Acta Math. 182 (1999), 243 to 282.
+\bibitem{av} F. Amoroso and E. Viada. On the zeros of linear recurrence sequences. Acta Arith. 147 (2011), 387 to 396.
+\bibitem{bb} E. Bavencoffe and J. P. Bézivin. Une famille remarquable de suites récurrentes linéaires. Monatsh. Math. 120 (1995), 189 to 203.
+\bibitem{vp} A. J. van der Poorten. Zeros of $p$-adic exponential polynomials. Indagationes Math. (Proceedings) 79 (1976), 46 to 49.
+\bibitem{sms} Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser and J. Worrell. Skolem meets Schanuel. MFCS 2022, LIPIcs 241, article 62.
+\bibitem{ll} R. J. Lipton, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser and J. Worrell. On the Skolem problem and the Skolem conjecture. LICS 2022, article 5.
+\bibitem{ke} G. Kenison. On the Skolem problem for reversible sequences. MFCS 2022, LIPIcs 241, article 61.
+\bibitem{tri} Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine and J. Worrell. On the $p$-adic zeros of the Tribonacci sequence. Math. Comp. 93 (2024), 1333 to 1353.
+\bibitem{tw} Y. Bilu, F. Luca, J. Nieuwveld, J. Ouaknine and J. Worrell. Twisted rational zeros of linear recurrence sequences. J. London Math. Soc. 111 (2025), e70126.
+\bibitem{ow} J. Ouaknine and J. Worrell. Positivity problems for low-order linear recurrence sequences. SODA 2014, 366 to 379.
+\bibitem{ows} J. Ouaknine and J. Worrell. On the positivity problem for simple linear recurrence sequences. ICALP 2014, LNCS 8573, 318 to 329.
+\bibitem{sur} P. Bacik, T. Karimov, F. Luca, J. Nieuwveld, J. Ouaknine, D. Purser and J. Worrell. A survey of the Skolem and Positivity problems for linear recurrence sequences. Survey dated 26 July 2026.
+\bibitem{report} E. W. Weisstein. Skolem Problem. MathWorld, Wolfram Research, December 2026.\par\texttt{mathworld.wolfram.com/SkolemProblem.html}.
+\bibitem{am} J. Abbott and N. Mexis. Cyclotomic factors and LRS-degeneracy. arXiv:2403.08751 (2024).
+\bibitem{ds} A. Dubickas and M. Sha. Counting degenerate polynomials of fixed degree and bounded height. arXiv:1402.5430 (2014).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,8 @@
+name = "Recurrences"
+version = "1.0.0"
+defaultTargets = ["AuditAxioms"]
+[[lean_lib]]
+name = "Recurrences"
+roots = ["Recurrences","Families"]
+[[lean_lib]]
+name = "AuditAxioms"
